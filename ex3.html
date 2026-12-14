@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 3 - Programme Selection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        select {
+            padding: 8px;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 10px;
+        }
+        #programmeDetails {
+            margin-top: 20px;
+            padding: 15px;
+            border-left: 4px solid #0056b3;
+            background-color: #f0f4f8;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Select Foundation Programme</h2>
+    <label for="programmeSelect">Choose a programme:</label>
+    <select id="programmeSelect">
+        <option value="">-- Please select a programme --</option>
+        <option value="FIA">Foundation in Arts (FIA)</option>
+        <option value="FIC">Foundation in Computing (FIC)</option>
+    </select>
+
+    <div id="programmeDetails">
+        <h3 id="progName">No Programme Selected</h3>
+        <p id="progDesc">Please select a programme from the dropdown above to view its description.</p>
+    </div>
+
+    <script>
+        const selectElement = document.getElementById("programmeSelect");
+        const progName = document.getElementById("progName");
+        const progDesc = document.getElementById("progDesc");
+
+        const programmes = {
+            FIA: {
+                name: "Foundation in Arts (FIA)",
+                description: "A pre-university programme designed to prepare students for undergraduate degrees in business, management, social sciences, humanities, and communication."
+            },
+            FIC: {
+                name: "Foundation in Computing (FIC)",
+                description: "A pre-university programme focusing on mathematics, programming fundamentals, and information technology to prepare students for degrees in Computer Science, Data Science, and Software Engineering."
+            }
+        };
+
+        selectElement.addEventListener("change", function() {
+            const selectedValue = selectElement.value;
+
+            if (selectedValue && programmes[selectedValue]) {
+                progName.textContent = programmes[selectedValue].name;
+                progDesc.textContent = programmes[selectedValue].description;
+            } else {
+                progName.textContent = "No Programme Selected";
+                progDesc.textContent = "Please select a programme from the dropdown above to view its description.";
+            }
+        });
+    </script>
+
+</body>
+</html>
